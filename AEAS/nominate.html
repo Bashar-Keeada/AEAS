@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Nomination - Arab Entrepreneur Awards Sweden</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation --><nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-brand">
+                <img src="images/keeada-logo.svg" alt="Keeada Foundation" class="nav-logo">
+                <div class="nav-brand-text">
+                    <span class="brand-line" data-i18n="brandLine1">Arabiska</span>
+                    <span class="brand-line" data-i18n="brandLine2">Entreprenörspriset</span>
+                    <span class="brand-line brand-country" data-i18n="brandLine3">Sverige</span>
+                </div>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="nominate.html" class="active">Nominate</a></li>
+                    <li><a href="finalists.html">Finalists</a></li>
+                    <li><a href="winners.html">Winners</a></li>
+                    <li><a href="event.html">Event Registration</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portals</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="jury.html">Jury Portal</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sv">SV</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Submit a Nomination</h1>
+            <p>Nominate an exceptional Arab entrepreneur making a difference in Sweden</p>
+        </div>
+    </section>
+
+    <!-- Nomination Form Section -->
+    <section class="nomination-section">
+        <div class="container">
+            <form class="form-container" data-form-type="nominations" data-redirect="index.html">
+                <!-- Category Selection -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Select Award Category</h3>
+                    <div class="form-field">
+                        <label class="required">Award Category</label>
+                        <select name="category" required>
+                            <option value="">Select a category...</option>
+                            <option value="technology">Technology Innovation</option>
+                            <option value="healthcare">Healthcare & Medical Innovation</option>
+                            <option value="education">Education & Training</option>
+                            <option value="social">Social Enterprise</option>
+                            <option value="sustainable">Sustainable Business</option>
+                            <option value="finance">Finance & Fintech</option>
+                            <option value="retail">Retail & E-commerce</option>
+                            <option value="food">Food & Hospitality</option>
+                            <option value="creative">Creative Industries</option>
+                            <option value="young">Young Entrepreneur of the Year</option>
+                            <option value="woman">Woman Entrepreneur of the Year</option>
+                            <option value="lifetime">Lifetime Achievement Award</option>
+                        </select>
+                        <small>Choose the most appropriate category for this nomination</small>
+                    </div>
+                </div>
+
+                <!-- Nominee Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Nominee Information</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="required">First Name</label>
+                            <input type="text" name="nominee_first_name" required placeholder="Enter first name">
+                        </div>
+                        <div class="form-field">
+                            <label class="required">Last Name</label>
+                            <input type="text" name="nominee_last_name" required placeholder="Enter last name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="required">Email</label>
+                            <input type="email" name="nominee_email" required placeholder="nominee@example.com">
+                        </div>
+                        <div class="form-field">
+                            <label class="required">Phone</label>
+                            <input type="tel" name="nominee_phone" required placeholder="+46 XX XXX XX XX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="required">Business/Organization Name</label>
+                        <input type="text" name="business_name" required placeholder="Enter business name">
+                    </div>
+                    
+                    <div class="form-field">
+                        <label>Website</label>
+                        <input type="url" name="website" placeholder="https://www.example.com">
+                    </div>
+                </div>
+
+                <!-- Achievement Details -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Achievement Details</h3>
+                    <div class="form-field">
+                        <label class="required">Why does this person deserve the award?</label>
+                        <textarea name="achievement_description" required placeholder="Describe the nominee's achievements, innovations, and impact on the community..." rows="6"></textarea>
+                        <small>Minimum 200 characters. Be specific about achievements and impact.</small>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="required">Business Impact</label>
+                        <textarea name="business_impact" required placeholder="Describe the measurable impact of their business (revenue, customers, jobs created, etc.)" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="required">Innovation & Creativity</label>
+                        <textarea name="innovation" required placeholder="What makes their approach unique and innovative?" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="required">Community Contribution</label>
+                        <textarea name="community_contribution" required placeholder="How has the nominee contributed to the Arab and Swedish communities?" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Nominator Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Your Information</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="required">Your First Name</label>
+                            <input type="text" name="nominator_first_name" required placeholder="Enter your first name">
+                        </div>
+                        <div class="form-field">
+                            <label class="required">Your Last Name</label>
+                            <input type="text" name="nominator_last_name" required placeholder="Enter your last name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="required">Your Email</label>
+                            <input type="email" name="nominator_email" required placeholder="your@example.com">
+                        </div>
+                        <div class="form-field">
+                            <label class="required">Your Phone</label>
+                            <input type="tel" name="nominator_phone" required placeholder="+46 XX XXX XX XX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="required">Your Relationship to Nominee</label>
+                        <select name="relationship" required>
+                            <option value="">Select relationship...</option>
+                            <option value="colleague">Colleague</option>
+                            <option value="business_partner">Business Partner</option>
+                            <option value="client">Client/Customer</option>
+                            <option value="friend">Friend</option>
+                            <option value="community_member">Community Member</option>
+                            <option value="self">Self-nomination</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Supporting Documents -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Supporting Materials (Optional)</h3>
+                    <div class="form-field">
+                        <label>LinkedIn Profile URL</label>
+                        <input type="url" name="linkedin_url" placeholder="https://www.linkedin.com/in/nominee">
+                    </div>
+                    
+                    <div class="form-field">
+                        <label>Additional Information</label>
+                        <textarea name="additional_info" placeholder="Any additional information that supports this nomination..." rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Terms and Submit -->
+                <div class="form-section">
+                    <div class="form-field">
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" name="terms_accepted" required style="width: auto;">
+                            <span>I confirm that the information provided is accurate to the best of my knowledge</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Nomination</button>
+                    <a href="categories.html" class="btn btn-secondary">View Categories</a>
+                </div>
+
+                <p style="text-align: center; color: var(--text-muted); margin-top: var(--spacing-md);">
+                    <small><strong>Note:</strong> This is a demo application. No data will be permanently stored.</small>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <p>Arab Entrepreneur Awards Sweden celebrates excellence in Arab entrepreneurship, organized annually by Keeada Foundation at the Iraq Embassy in Stockholm.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="nominate.html">Nominate</a></li>
+                        <li><a href="finalists.html">Finalists</a></li>
+                        <li><a href="winners.html">Winners</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="event.html">Event Registration</a></li>
+                        <li><a href="partners.html">Partners & Sponsors</a></li>
+                        <li><a href="jury.html">Jury Portal</a></li>
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@keeada.se</li>
+                        <li><i class="fas fa-phone"></i> +46 XX XXX XX XX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Stockholm, Sweden</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Arab Entrepreneur Awards Sweden. Organized by Keeada Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jury Portal - Arab Entrepreneur Awards Sweden</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <img src="images/keeada-logo.svg" alt="Keeada Foundation" class="nav-logo">
+                <div class="nav-brand-text">
+                    <span class="brand-title">Arab Entrepreneur Awards</span>
+                    <span class="brand-subtitle">Sweden</span>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="nominate.html">Nominate</a></li>
+                    <li><a href="finalists.html">Finalists</a></li>
+                    <li><a href="winners.html">Winners</a></li>
+                    <li><a href="event.html">Event Registration</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portals</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="jury.html" class="active">Jury Portal</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sv">SV</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" style="margin-top: 80px;">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-gavel"></i>
+                <h2>Jury Portal</h2>
+                <p>Secure access for jury members</p>
+            </div>
+            
+            <form id="juryLoginForm">
+                <div class="form-field">
+                    <label>Email</label>
+                    <input type="email" placeholder="jury@example.com" value="jury@keeada.se" required>
+                </div>
+                
+                <div class="form-field">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password" value="demo123" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+                
+                <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <strong>Demo Credentials:</strong><br>
+                    Email: jury@keeada.se<br>
+                    Password: demo123
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Jury Dashboard (Hidden by default) -->
+    <div id="juryDashboard" style="display: none; margin-top: 80px;">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Jury Dashboard</h1>
+                <p>Review and score nominations</p>
+                <button onclick="logout()" class="btn btn-outline" style="margin-top: 1rem;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </section>
+
+        <!-- Dashboard Content -->
+        <section class="jury-dashboard">
+            <div class="container">
+                <!-- Stats -->
+                <div class="dashboard-stats">
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">45</div>
+                        <div class="dashboard-stat-label">Total Nominations</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">28</div>
+                        <div class="dashboard-stat-label">Reviewed</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">17</div>
+                        <div class="dashboard-stat-label">Pending Review</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">12</div>
+                        <div class="dashboard-stat-label">Recommended</div>
+                    </div>
+                </div>
+
+                <!-- Nominations Table -->
+                <div class="nominations-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nominee</th>
+                                <th>Business</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Your Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nominationsTableBody">
+                            <tr>
+                                <td>#001</td>
+                                <td>Ahmed Hassan</td>
+                                <td>TechNova Solutions</td>
+                                <td>Technology Innovation</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>-</td>
+                                <td>
+                                    <button onclick="openScoringModal('001')" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-star"></i> Score
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>Fatima Al-Rashid</td>
+                                <td>HealthCare Plus</td>
+                                <td>Healthcare Innovation</td>
+                                <td><span class="status-badge reviewed">Reviewed</span></td>
+                                <td><span class="score-badge high">8.5/10</span></td>
+                                <td>
+                                    <button onclick="openScoringModal('002')" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td>Mohammed Kareem</td>
+                                <td>EduTech Academy</td>
+                                <td>Education & Training</td>
+                                <td><span class="status-badge reviewed">Reviewed</span></td>
+                                <td><span class="score-badge high">9.2/10</span></td>
+                                <td>
+                                    <button onclick="openScoringModal('003')" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#004</td>
+                                <td>Layla Ibrahim</td>
+                                <td>Green Earth Initiative</td>
+                                <td>Sustainable Business</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>-</td>
+                                <td>
+                                    <button onclick="openScoringModal('004')" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-star"></i> Score
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#005</td>
+                                <td>Omar Suleiman</td>
+                                <td>FinTech Solutions AB</td>
+                                <td>Finance & Fintech</td>
+                                <td><span class="status-badge reviewed">Reviewed</span></td>
+                                <td><span class="score-badge medium">7.8/10</span></td>
+                                <td>
+                                    <button onclick="openScoringModal('005')" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scoring Modal -->
+    <div id="scoringModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Score Nomination</h3>
+                <button class="modal-close" onclick="closeScoringModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="nomination-details" style="background: var(--bg-gray); padding: var(--spacing-md); border-radius: 12px; margin-bottom: var(--spacing-md);">
+                    <h4 style="color: var(--primary-dark); margin-bottom: var(--spacing-sm);">Nominee: Ahmed Hassan</h4>
+                    <p><strong>Business:</strong> TechNova Solutions</p>
+                    <p><strong>Category:</strong> Technology Innovation</p>
+                </div>
+
+                <form id="scoringForm">
+                    <div class="scoring-field">
+                        <label>Innovation & Creativity <span class="score-value" id="innovationScore">5</span>/10</label>
+                        <input type="range" name="innovation" class="score-slider" min="0" max="10" value="5" oninput="updateScoreDisplay(this, 'innovationScore')">
+                    </div>
+
+                    <div class="scoring-field">
+                        <label>Business Impact <span class="score-value" id="impactScore">5</span>/10</label>
+                        <input type="range" name="impact" class="score-slider" min="0" max="10" value="5" oninput="updateScoreDisplay(this, 'impactScore')">
+                    </div>
+
+                    <div class="scoring-field">
+                        <label>Social Contribution <span class="score-value" id="socialScore">5</span>/10</label>
+                        <input type="range" name="social" class="score-slider" min="0" max="10" value="5" oninput="updateScoreDisplay(this, 'socialScore')">
+                    </div>
+
+                    <div class="scoring-field">
+                        <label>Sustainability <span class="score-value" id="sustainabilityScore">5</span>/10</label>
+                        <input type="range" name="sustainability" class="score-slider" min="0" max="10" value="5" oninput="updateScoreDisplay(this, 'sustainabilityScore')">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Comments</label>
+                        <textarea name="comments" rows="4" placeholder="Enter your evaluation comments..."></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Recommendation</label>
+                        <select name="recommendation">
+                            <option value="strongly_recommend">Strongly Recommend as Finalist</option>
+                            <option value="recommend">Recommend</option>
+                            <option value="consider">Consider</option>
+                            <option value="not_recommend">Do Not Recommend</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: var(--spacing-md);">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Score</button>
+                        <button type="button" onclick="closeScoringModal()" class="btn btn-secondary" style="flex: 1;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Arab Entrepreneur Awards Sweden. Organized by Keeada Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Jury Portal Specific JavaScript
+        const loginScreen = document.getElementById('loginScreen');
+        const juryDashboard = document.getElementById('juryDashboard');
+        const juryLoginForm = document.getElementById('juryLoginForm');
+
+        juryLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate login
+            loginScreen.style.display = 'none';
+            juryDashboard.style.display = 'block';
+            showNotification('Welcome to Jury Portal!', 'success');
+        });
+
+        function logout() {
+            juryDashboard.style.display = 'none';
+            loginScreen.style.display = 'block';
+            showNotification('Logged out successfully', 'info');
+        }
+
+        function openScoringModal(id) {
+            document.getElementById('scoringModal').style.display = 'flex';
+        }
+
+        function closeScoringModal() {
+            document.getElementById('scoringModal').style.display = 'none';
+        }
+
+        function updateScoreDisplay(slider, displayId) {
+            document.getElementById(displayId).textContent = slider.value;
+        }
+
+        document.getElementById('scoringForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeScoringModal();
+            showNotification('Score submitted successfully!', 'success');
+        });
+    </script>
+</body>
+</html>

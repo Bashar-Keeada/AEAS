@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - Arab Entrepreneur Awards Sweden</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <img src="images/keeada-logo.svg" alt="Keeada Foundation" class="nav-logo">
+                <div class="nav-brand-text">
+                    <span class="brand-title">Arab Entrepreneur Awards</span>
+                    <span class="brand-subtitle">Sweden</span>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="nominate.html">Nominate</a></li>
+                    <li><a href="finalists.html">Finalists</a></li>
+                    <li><a href="winners.html">Winners</a></li>
+                    <li><a href="event.html" class="active">Event Registration</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portals</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="jury.html">Jury Portal</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sv">SV</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Event Registration</h1>
+            <p>Register for the 2025 Award Ceremony at Iraq Embassy, Stockholm</p>
+        </div>
+    </section>
+
+    <section style="padding: var(--spacing-xl) 0; background: var(--bg-light);">
+        <div class="container">
+            <!-- Event Information -->
+            <div class="event-info">
+                <h2 style="text-align: center; color: var(--primary-dark); margin-bottom: var(--spacing-lg);">Event Details</h2>
+                <div class="event-details">
+                    <div class="event-detail">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="event-detail-content">
+                            <h4>Date</h4>
+                            <p>September 15, 2025</p>
+                        </div>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-clock"></i>
+                        <div class="event-detail-content">
+                            <h4>Time</h4>
+                            <p>18:00 - 22:00</p>
+                        </div>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="event-detail-content">
+                            <h4>Venue</h4>
+                            <p>Iraq Embassy, Stockholm</p>
+                        </div>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-user-tie"></i>
+                        <div class="event-detail-content">
+                            <h4>Dress Code</h4>
+                            <p>Black Tie</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <form class="form-container" id="eventRegistrationForm" data-form-type="event" style="margin-top: var(--spacing-lg);">
+                <div class="form-section">
+                    <h3 class="form-section-title">Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="required">First Name</label>
+                            <input type="text" name="first_name" required placeholder="Enter first name">
+                        </div>
+                        <div class="form-field">
+                            <label class="required">Last Name</label>
+                            <input type="text" name="last_name" required placeholder="Enter last name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="required">Email</label>
+                            <input type="email" name="email" required placeholder="your@example.com">
+                        </div>
+                        <div class="form-field">
+                            <label class="required">Phone</label>
+                            <input type="tel" name="phone" required placeholder="+46 XX XXX XX XX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="required">Organization/Company</label>
+                        <input type="text" name="organization" required placeholder="Enter organization name">
+                    </div>
+                    
+                    <div class="form-field">
+                        <label>Position/Title</label>
+                        <input type="text" name="position" placeholder="Enter your position">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Attendance Details</h3>
+                    <div class="form-field">
+                        <label class="required">Number of Attendees</label>
+                        <select name="attendees" required>
+                            <option value="">Select number...</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5+">5+ People</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="required">Attendance Type</label>
+                        <select name="attendance_type" required>
+                            <option value="">Select type...</option>
+                            <option value="nominee">Nominee</option>
+                            <option value="finalist">Finalist</option>
+                            <option value="partner">Partner/Sponsor</option>
+                            <option value="guest">General Guest</option>
+                            <option value="media">Media</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label>Dietary Requirements</label>
+                        <textarea name="dietary_requirements" rows="3" placeholder="Please specify any dietary restrictions or allergies"></textarea>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label>Special Accommodations</label>
+                        <textarea name="special_accommodations" rows="3" placeholder="Accessibility needs or other special requirements"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-field">
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" name="terms_accepted" required style="width: auto;">
+                            <span>I agree to attend the event and understand the dress code requirements</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Complete Registration</button>
+                </div>
+
+                <p style="text-align: center; color: var(--text-muted); margin-top: var(--spacing-md);">
+                    <small><strong>Note:</strong> This is a demo application. Registration confirmation will be shown with a QR code.</small>
+                </p>
+            </form>
+
+            <!-- QR Code Display (Hidden initially) -->
+            <div id="registrationSuccess" class="qr-container" style="display: none;">
+                <h2 style="color: var(--primary-dark); margin-bottom: var(--spacing-md);">Registration Successful!</h2>
+                <p style="color: var(--text-muted); margin-bottom: var(--spacing-md);">Your QR code for event check-in:</p>
+                <div id="qrcodeContainer"></div>
+                <p style="margin-top: var(--spacing-md); color: var(--text-muted);">
+                    <strong>Important:</strong> Please save or screenshot this QR code. You'll need it for event check-in.
+                </p>
+                <div style="margin-top: var(--spacing-md);">
+                    <button onclick="window.print()" class="btn btn-primary">Print QR Code</button>
+                    <a href="index.html" class="btn btn-secondary">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <p>Arab Entrepreneur Awards Sweden celebrates excellence in Arab entrepreneurship, organized annually by Keeada Foundation at the Iraq Embassy in Stockholm.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="nominate.html">Nominate</a></li>
+                        <li><a href="finalists.html">Finalists</a></li>
+                        <li><a href="winners.html">Winners</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="event.html">Event Registration</a></li>
+                        <li><a href="partners.html">Partners & Sponsors</a></li>
+                        <li><a href="jury.html">Jury Portal</a></li>
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@keeada.se</li>
+                        <li><i class="fas fa-phone"></i> +46 XX XXX XX XX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Stockholm, Sweden</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Arab Entrepreneur Awards Sweden. Organized by Keeada Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('eventRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Hide form and show success
+            this.style.display = 'none';
+            const successDiv = document.getElementById('registrationSuccess');
+            successDiv.style.display = 'block';
+            
+            // Generate QR code
+            const qrData = `EVENT-REG-${Date.now()}-${data.email}`;
+            generateQRCode(qrData, 'qrcodeContainer');
+            
+            showNotification('Registration completed successfully!', 'success');
+        });
+    </script>
+</body>
+</html>

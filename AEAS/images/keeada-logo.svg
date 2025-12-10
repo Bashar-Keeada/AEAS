@@ -1,0 +1,18 @@
+<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="30" cy="30" r="28" fill="#1a472a" stroke="#D4AF37" stroke-width="2"/>
+  
+  <!-- Letter K in golden color -->
+  <g transform="translate(30, 30)">
+    <path d="M -8 -15 L -8 15 L -5 15 L -5 2 L 8 15 L 12 15 L -1 0 L 12 -15 L 8 -15 L -5 -2 L -5 -15 Z" 
+          fill="#D4AF37" 
+          stroke="#D4AF37" 
+          stroke-width="0.5"/>
+  </g>
+  
+  <!-- Small decorative elements -->
+  <circle cx="15" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+  <circle cx="45" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+  <circle cx="15" cy="45" r="2" fill="#D4AF37" opacity="0.6"/>
+  <circle cx="45" cy="45" r="2" fill="#D4AF37" opacity="0.6"/>
+</svg>

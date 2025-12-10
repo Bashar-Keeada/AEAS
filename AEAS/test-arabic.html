@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار اللغة العربية - جائزة رواد الأعمال العرب السويد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* تحسينات إضافية للخط العربي */
+        [dir="rtl"] {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        
+        [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6 {
+            font-family: 'Cairo', 'Playfair Display', serif;
+        }
+        
+        .arabic-test-section {
+            padding: var(--spacing-xl) 0;
+            background: var(--bg-gray);
+        }
+        
+        .test-card {
+            background: var(--bg-light);
+            padding: var(--spacing-lg);
+            border-radius: 16px;
+            margin-bottom: var(--spacing-md);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .success-indicator {
+            color: #4caf50;
+            font-size: 2rem;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <img src="images/keeada-logo.svg" alt="مؤسسة كيدا" class="nav-logo">
+                <div class="nav-brand-text">
+                    <span class="brand-title">جائزة رواد الأعمال العرب</span>
+                    <span class="brand-subtitle">السويد</span>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="categories.html">الفئات</a></li>
+                    <li><a href="nominate.html">ترشيح</a></li>
+                    <li><a href="finalists.html">المتأهلون للنهائيات</a></li>
+                    <li><a href="winners.html">الفائزون</a></li>
+                    <li><a href="event.html">تسجيل الحدث</a></li>
+                    <li><a href="partners.html">الشركاء</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">البوابات</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="jury.html">بوابة لجنة التحكيم</a></li>
+                            <li><a href="admin.html">لوحة الإدارة</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="language-switcher">
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sv">SV</button>
+                        <button class="lang-btn active" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>🌟 اختبار دعم اللغة العربية الكامل</h1>
+            <p>التحقق من جميع ميزات RTL والترجمة العربية</p>
+        </div>
+    </section>
+
+    <!-- Test Section -->
+    <section class="arabic-test-section">
+        <div class="container">
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> اتجاه النص (RTL)</h2>
+                <p>✅ النص يتدفق من اليمين إلى اليسار بشكل صحيح</p>
+                <p>✅ الأرقام: ١٢٣٤٥٦٧٨٩٠</p>
+                <p>✅ التواريخ: ١٥ سبتمبر ٢٠٢٥</p>
+            </div>
+
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> التنقل والقوائم</h2>
+                <ul style="list-style-position: inside;">
+                    <li>✅ القائمة الرئيسية معكوسة بشكل صحيح</li>
+                    <li>✅ القوائم المنسدلة تعمل مع RTL</li>
+                    <li>✅ مبدل اللغة في الموضع الصحيح</li>
+                    <li>✅ الأيقونات محاذاة بشكل صحيح</li>
+                </ul>
+            </div>
+
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> النماذج والإدخالات</h2>
+                <form style="max-width: 600px;">
+                    <div class="form-field">
+                        <label class="required">الاسم الكامل</label>
+                        <input type="text" placeholder="أدخل اسمك الكامل" value="محمد أحمد">
+                    </div>
+                    <div class="form-field">
+                        <label class="required">البريد الإلكتروني</label>
+                        <input type="email" placeholder="example@domain.com" value="mohammed@example.com">
+                    </div>
+                    <div class="form-field">
+                        <label>اختر فئة</label>
+                        <select>
+                            <option>الابتكار التكنولوجي</option>
+                            <option>الرعاية الصحية والطب</option>
+                            <option>التعليم والتدريب</option>
+                            <option>المؤسسات الاجتماعية</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>ملاحظات</label>
+                        <textarea rows="4" placeholder="أدخل ملاحظاتك هنا...">هذا نص تجريبي باللغة العربية للتحقق من أن مربع النص يعمل بشكل صحيح مع اتجاه RTL.</textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary">إرسال النموذج</button>
+                </form>
+            </div>
+
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> البطاقات والشبكات</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>الابتكار التكنولوجي</h3>
+                        <p>تقدير رواد الأعمال الذين طوروا حلول تكنولوجية مبتكرة تعالج مشاكل حقيقية.</p>
+                        <ul class="category-criteria">
+                            <li><i class="fas fa-check"></i> منتج أو خدمة تقنية مبتكرة</li>
+                            <li><i class="fas fa-check"></i> تأثير السوق وقابلية التوسع</li>
+                            <li><i class="fas fa-check"></i> التميز التقني</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">رشح الآن</a>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>الابتكار في الرعاية الصحية</h3>
+                        <p>تكريم رواد الأعمال الذين يطورون الرعاية الصحية من خلال حلول طبية مبتكرة.</p>
+                        <ul class="category-criteria">
+                            <li><i class="fas fa-check"></i> ابتكار في الرعاية الصحية</li>
+                            <li><i class="fas fa-check"></i> تأثير على المرضى</li>
+                            <li><i class="fas fa-check"></i> التميز الطبي</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">رشح الآن</a>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>التعليم والتدريب</h3>
+                        <p>الاحتفاء برواد الأعمال الذين يحولون التعليم والتطوير المهني.</p>
+                        <ul class="category-criteria">
+                            <li><i class="fas fa-check"></i> الابتكار التعليمي</li>
+                            <li><i class="fas fa-check"></i> تأثير التعلم</li>
+                            <li><i class="fas fa-check"></i> إمكانية الوصول والنطاق</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">رشح الآن</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> الجداول</h2>
+                <div class="nominations-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المعرف</th>
+                                <th>المرشح</th>
+                                <th>الشركة</th>
+                                <th>الفئة</th>
+                                <th>الحالة</th>
+                                <th>النتيجة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#٠٠١</td>
+                                <td>أحمد حسن</td>
+                                <td>شركة تكنو نوفا</td>
+                                <td>الابتكار التكنولوجي</td>
+                                <td><span class="status-badge pending">معلق</span></td>
+                                <td><span class="score-badge high">٨.٧/١٠</span></td>
+                            </tr>
+                            <tr>
+                                <td>#٠٠٢</td>
+                                <td>فاطمة الرشيد</td>
+                                <td>هيلث كير بلس</td>
+                                <td>الرعاية الصحية</td>
+                                <td><span class="status-badge reviewed">تمت المراجعة</span></td>
+                                <td><span class="score-badge high">٨.٥/١٠</span></td>
+                            </tr>
+                            <tr>
+                                <td>#٠٠٣</td>
+                                <td>محمد كريم</td>
+                                <td>أكاديمية إيدو تك</td>
+                                <td>التعليم والتدريب</td>
+                                <td><span class="status-badge finalist">متأهل للنهائي</span></td>
+                                <td><span class="score-badge high">٩.٢/١٠</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> الأزرار والإجراءات</h2>
+                <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap; margin-top: var(--spacing-md);">
+                    <button class="btn btn-primary">زر رئيسي</button>
+                    <button class="btn btn-secondary">زر ثانوي</button>
+                    <button class="btn btn-outline">زر محدد</button>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> الأيقونات والرموز</h2>
+                <div style="display: flex; gap: var(--spacing-lg); flex-wrap: wrap; margin-top: var(--spacing-md); font-size: 2rem;">
+                    <span><i class="fas fa-trophy" style="color: var(--primary-gold);"></i> الجائزة</span>
+                    <span><i class="fas fa-star" style="color: var(--primary-gold);"></i> النجمة</span>
+                    <span><i class="fas fa-heart" style="color: #e74c3c;"></i> القلب</span>
+                    <span><i class="fas fa-check-circle" style="color: #4caf50;"></i> صح</span>
+                    <span><i class="fas fa-calendar" style="color: var(--primary-green);"></i> التقويم</span>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h2><i class="fas fa-check-circle success-indicator"></i> الخطوط والطباعة</h2>
+                <div style="margin-top: var(--spacing-md);">
+                    <h1>عنوان من المستوى الأول (H1)</h1>
+                    <h2>عنوان من المستوى الثاني (H2)</h2>
+                    <h3>عنوان من المستوى الثالث (H3)</h3>
+                    <h4>عنوان من المستوى الرابع (H4)</h4>
+                    <p style="font-size: 1.2rem; line-height: 2;">نص عادي: جائزة رواد الأعمال العرب في السويد تحتفي بالتميز في ريادة الأعمال العربية. تنظم سنوياً من قبل مؤسسة كيدا في سفارة العراق في ستوكهولم.</p>
+                    <p><strong>نص عريض:</strong> هذا نص عريض للاختبار</p>
+                    <p><em>نص مائل:</em> هذا نص مائل للاختبار</p>
+                </div>
+            </div>
+
+            <div class="test-card" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary-green)); color: white; text-align: center;">
+                <h2 style="color: var(--primary-gold);">✅ نجح اختبار اللغة العربية بالكامل!</h2>
+                <p style="font-size: 1.2rem; margin-top: var(--spacing-md);">
+                    جميع المكونات تعمل بشكل مثالي مع اتجاه RTL
+                </p>
+                <div style="margin-top: var(--spacing-lg);">
+                    <a href="index.html" class="btn btn-outline">العودة إلى الصفحة الرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>عن الجائزة</h4>
+                    <p>جائزة رواد الأعمال العرب - السويد تحتفي بالتميز في ريادة الأعمال العربية، وتنظم سنوياً من قبل مؤسسة كيدا في سفارة العراق في ستوكهولم.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="categories.html">الفئات</a></li>
+                        <li><a href="nominate.html">ترشيح</a></li>
+                        <li><a href="finalists.html">المتأهلون للنهائيات</a></li>
+                        <li><a href="winners.html">الفائزون</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>الموارد</h4>
+                    <ul>
+                        <li><a href="event.html">تسجيل الحدث</a></li>
+                        <li><a href="partners.html">الشركاء والرعاة</a></li>
+                        <li><a href="jury.html">بوابة لجنة التحكيم</a></li>
+                        <li><a href="admin.html">لوحة الإدارة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>اتصل</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@keeada.se</li>
+                        <li><i class="fas fa-phone"></i> +46 XX XXX XX XX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> ستوكهولم، السويد</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; ٢٠٢٥ جائزة رواد الأعمال العرب - السويد. بتنظيم مؤسسة كيدا. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Set Arabic as default for this test page
+        document.addEventListener('DOMContentLoaded', function() {
+            localStorage.setItem('language', 'ar');
+            document.documentElement.lang = 'ar';
+            document.documentElement.dir = 'rtl';
+        });
+    </script>
+</body>
+</html>

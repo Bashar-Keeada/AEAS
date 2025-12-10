@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Arab Entrepreneur Awards Sweden</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <img src="images/keeada-logo.svg" alt="Keeada Foundation" class="nav-logo">
+                <div class="nav-brand-text">
+                    <span class="brand-title">Arab Entrepreneur Awards</span>
+                    <span class="brand-subtitle">Sweden</span>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="nominate.html">Nominate</a></li>
+                    <li><a href="finalists.html">Finalists</a></li>
+                    <li><a href="winners.html">Winners</a></li>
+                    <li><a href="event.html">Event Registration</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portals</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="jury.html">Jury Portal</a></li>
+                            <li><a href="admin.html" class="active">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sv">SV</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Screen -->
+    <div id="adminLoginScreen" style="margin-top: 80px;">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-shield-alt"></i>
+                <h2>Admin Dashboard</h2>
+                <p>Secure administrator access</p>
+            </div>
+            
+            <form id="adminLoginForm">
+                <div class="form-field">
+                    <label>Email</label>
+                    <input type="email" placeholder="admin@example.com" value="admin@keeada.se" required>
+                </div>
+                
+                <div class="form-field">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password" value="admin123" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+                
+                <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <strong>Demo Credentials:</strong><br>
+                    Email: admin@keeada.se<br>
+                    Password: admin123
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <div id="adminDashboard" style="display: none; margin-top: 80px;">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <p>Manage nominations, finalists, and awards</p>
+                <button onclick="adminLogout()" class="btn btn-outline" style="margin-top: 1rem;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </section>
+
+        <!-- Dashboard Content -->
+        <section class="jury-dashboard">
+            <div class="container">
+                <!-- Overview Stats -->
+                <div class="dashboard-stats" style="margin-bottom: var(--spacing-lg);">
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">152</div>
+                        <div class="dashboard-stat-label">Total Nominations</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">108</div>
+                        <div class="dashboard-stat-label">Reviewed</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">48</div>
+                        <div class="dashboard-stat-label">Finalists</div>
+                    </div>
+                    <div class="dashboard-stat">
+                        <div class="dashboard-stat-number">12</div>
+                        <div class="dashboard-stat-label">Winners Selected</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                    <div style="background: var(--bg-light); padding: var(--spacing-md); border-radius: 16px; box-shadow: var(--shadow-md);">
+                        <h3 style="text-align: center; color: var(--primary-dark); margin-bottom: var(--spacing-md);">Nominations by Category</h3>
+                        <canvas id="categoryChart" style="height: 300px;"></canvas>
+                    </div>
+                    <div style="background: var(--bg-light); padding: var(--spacing-md); border-radius: 16px; box-shadow: var(--shadow-md);">
+                        <h3 style="text-align: center; color: var(--primary-dark); margin-bottom: var(--spacing-md);">Review Status</h3>
+                        <canvas id="statusChart" style="height: 300px;"></canvas>
+                    </div>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchTab('nominations')">Nominations</button>
+                    <button class="admin-tab" onclick="switchTab('finalists')">Finalists</button>
+                    <button class="admin-tab" onclick="switchTab('winners')">Winners</button>
+                    <button class="admin-tab" onclick="switchTab('jury')">Jury Members</button>
+                    <button class="admin-tab" onclick="switchTab('settings')">Settings</button>
+                </div>
+
+                <!-- Nominations Tab -->
+                <div id="nominations-tab" class="tab-content active">
+                    <div class="nominations-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nominee</th>
+                                    <th>Business</th>
+                                    <th>Category</th>
+                                    <th>Avg Score</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#001</td>
+                                    <td>Ahmed Hassan</td>
+                                    <td>TechNova Solutions</td>
+                                    <td>Technology Innovation</td>
+                                    <td><span class="score-badge high">8.7/10</span></td>
+                                    <td><span class="status-badge finalist">Finalist</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#002</td>
+                                    <td>Fatima Al-Rashid</td>
+                                    <td>HealthCare Plus</td>
+                                    <td>Healthcare Innovation</td>
+                                    <td><span class="score-badge high">8.5/10</span></td>
+                                    <td><span class="status-badge finalist">Finalist</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#003</td>
+                                    <td>Mohammed Kareem</td>
+                                    <td>EduTech Academy</td>
+                                    <td>Education & Training</td>
+                                    <td><span class="score-badge high">9.2/10</span></td>
+                                    <td><span class="status-badge finalist">Finalist</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Finalists Tab -->
+                <div id="finalists-tab" class="tab-content">
+                    <div style="text-align: center; padding: var(--spacing-lg);">
+                        <h3>Finalists Management</h3>
+                        <p style="color: var(--text-muted); margin-bottom: var(--spacing-md);">Manage and approve finalists for each category</p>
+                        <button class="btn btn-primary">Generate Finalists Report</button>
+                        <button class="btn btn-secondary">Publish Finalists</button>
+                    </div>
+                </div>
+
+                <!-- Winners Tab -->
+                <div id="winners-tab" class="tab-content">
+                    <div style="text-align: center; padding: var(--spacing-lg);">
+                        <h3>Winners Management</h3>
+                        <p style="color: var(--text-muted); margin-bottom: var(--spacing-md);">Select and announce winners</p>
+                        <button class="btn btn-primary">Select Winners</button>
+                        <button class="btn btn-secondary">Announce Winners</button>
+                    </div>
+                </div>
+
+                <!-- Jury Tab -->
+                <div id="jury-tab" class="tab-content">
+                    <div style="text-align: center; padding: var(--spacing-lg);">
+                        <h3>Jury Management</h3>
+                        <p style="color: var(--text-muted); margin-bottom: var(--spacing-md);">Manage jury members and their assignments</p>
+                        <button class="btn btn-primary">Add Jury Member</button>
+                        <button class="btn btn-secondary">View All Jury</button>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings-tab" class="tab-content">
+                    <div style="text-align: center; padding: var(--spacing-lg);">
+                        <h3>System Settings</h3>
+                        <p style="color: var(--text-muted); margin-bottom: var(--spacing-md);">Configure award ceremony settings</p>
+                        <button class="btn btn-primary">Configure Categories</button>
+                        <button class="btn btn-secondary">Manage Event</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Arab Entrepreneur Awards Sweden. Organized by Keeada Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Admin Portal Specific JavaScript
+        const adminLoginScreen = document.getElementById('adminLoginScreen');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            adminLoginScreen.style.display = 'none';
+            adminDashboard.style.display = 'block';
+            showNotification('Welcome to Admin Dashboard!', 'success');
+            initializeCharts();
+        });
+
+        function adminLogout() {
+            adminDashboard.style.display = 'none';
+            adminLoginScreen.style.display = 'block';
+            showNotification('Logged out successfully', 'info');
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active from all tab buttons
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function initializeCharts() {
+            // Category Chart
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(categoryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Technology', 'Healthcare', 'Education', 'Social', 'Sustainable', 'Finance', 'Retail', 'Food', 'Creative'],
+                    datasets: [{
+                        label: 'Nominations',
+                        data: [28, 18, 22, 15, 12, 16, 14, 17, 10],
+                        backgroundColor: 'rgba(212, 175, 55, 0.8)',
+                        borderColor: '#D4AF37',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // Status Chart
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+            new Chart(statusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Reviewed', 'Pending', 'Finalists', 'Winners'],
+                    datasets: [{
+                        data: [108, 32, 48, 12],
+                        backgroundColor: [
+                            'rgba(76, 175, 80, 0.8)',
+                            'rgba(255, 193, 7, 0.8)',
+                            'rgba(212, 175, 55, 0.8)',
+                            'rgba(26, 71, 42, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+    </script>
+</body>
+</html>
